@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARK · Generation ship</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 46 36" aria-hidden="true"><path fill="#66f7da" d="M22 1 43 34 27 29 22 17 17 29 1 34Z"/><circle cx="22" cy="31" r="3" fill="#ffe5ae"/></svg>
+ <b>ARK</b><span>Generation ship</span>
+ <nav><button id="restart">Reset</button><button id="seed">Flight 17</button><button id="compare">Compare flights</button><button id="csv">Export CSV</button><button id="rules">Rules</button></nav>
+</header>
+<main>
+ <section class="view">
+  <canvas id="ship" aria-label="Rotating ship. Select a ring, drag to orbit and scroll to zoom"></canvas>
+  <div class="over"><div><small id="phase"></small><strong id="yearLabel"></strong></div>
+  <div class="switch"><button data-shot="ship">Ship</button><button data-shot="drive">Engines</button><button data-shot="deck">Windows</button><button data-shot="arrival">Approach</button></div></div>
+  <div class="metrics" id="totals">
+   <div><small>On board</small><strong id="population"></strong></div>
+   <div><small>Water</small><strong id="water"></strong></div>
+   <div><small>Food</small><strong id="food"></strong></div>
+   <div><small>Family lines</small><strong id="families"></strong></div>
+   <div><small>Generation</small><strong id="gen"></strong></div>
+  </div>
+ </section>
+ <aside>
+  <div class="settings">
+   <div class="row"><label for="rate">Filter return</label><b id="rateval"></b></div>
+   <input id="rate" type="range" min="980" max="1000" step="1" value="995">
+   <div class="row"><label for="damage">Tank loss</label><b id="damageval"></b></div>
+   <input id="damage" type="range" min="0" max="100" step="1" value="84">
+   <div class="row"><span>Pipes from year 420</span><div class="switch"><button id="sealed">Closed</button><button id="open">Open</button></div></div>
+  </div>
+  <div class="bay">
+   <div class="row"><small>Habitat</small><small>Occupancy</small></div>
+   <div class="rings"><button data-ring="0">Dawn <b id="n0"></b></button><button data-ring="1">Vale <b id="n1"></b></button><button data-ring="2">Keel <b id="n2"></b></button></div>
+   <div class="row"><strong id="deck"></strong><span id="status"></span></div>
+   <div class="grid">
+    <div><small>Water</small><b id="stock"></b></div><div><small>Transfer</small><b id="net"></b></div><div><small>Served</small><b id="served"></b></div>
+    <div><small>Births</small><b id="births"></b></div><div><small>Deaths</small><b id="deaths"></b></div><div><small>Food</small><b id="meals"></b></div>
+   </div>
+   <div class="row"><small>Growers · Techs · Stewards</small><b id="crew"></b></div>
+   <div class="row actions"><button id="family">Trace family</button><button id="log">Water ledger</button></div>
+  </div>
+ </aside>
+ <section class="history">
+  <div class="row"><span id="report"></span><small>Population · <em>Dawn</em> / <em>Vale</em> / <em>Keel</em></small></div>
+  <canvas id="graph" width="2160" height="144" aria-label="Population of each ring from launch to the displayed year"></canvas>
+ </section>
+ <section class="time">
+  <div class="row">
+   <div class="switch"><button id="play">Play</button><button id="back" aria-label="Previous year">−</button>
+    <label>Year <input id="number" type="number" min="0" max="1000" value="0"></label>
+    <button id="next" aria-label="Next year">+</button><button id="speed">10 yr/s</button></div>
+   <nav><button id="before">Before impact</button><button id="impact">Impact</button><button id="short">First shortage</button><button id="finish">Arrival</button></nav>
+  </div>
+  <input id="year" type="range" min="0" max="1000" value="0">
+  <div class="row axis"><span>Launch</span><span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span></div>
+ </section>
+</main>
+<dialog id="modal">
+ <form method="dialog"><button id="close">Close</button></form>
+ <small>ARK / <span id="flight"></span></small>
+ <h2 id="title"></h2>
+ <div id="body"></div>
+</dialog>
+<template id="about">
+ <p>480 passengers live in three 160-bed rings. A blue or gold window represents an occupied bed. Each ring has a separate greenhouse and water tank. A red strip indicates a shortage. The lights show counts and do not track cabin assignments.</p>
+ <p>One water or food unit supplies one passenger for a year. Water is drawn and filtered once per year. Too few technicians lower the return rate. Food depends on growers, light and available water. Stewards reduce the risk of early deaths during shortages. Births need spare beds. Family lines track a single parent.</p>
+ <p>In year 420 Vale loses part of its tank. Closed keeps the supplies separate. Open shares all remaining water in proportion to each ring’s population every year from the impact onward. The percentage served uses the population before deaths and births. Transfers balance across the ship.</p>
+ <p>Drag to rotate. Scroll to zoom. Click a ring to inspect it. First shortage follows that ring. Adjust the settings to rerun from launch at the same date. The flight number selects the next starting crew. Compare flights shows both policies with the current settings.</p>
+ <p>This is a fictional experiment. The ship travels automatically, even if it is empty. Motion, lifespans, resource rates and survival are illustrative. No navigation, energy budget or realistic life support engineering is modeled.</p>
+</template>
+<script src="assets/three.min.js"></script>
+<script src="voyage.js"></script>
+<script src="ship.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
